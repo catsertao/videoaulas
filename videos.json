@@ -1,0 +1,11 @@
+{
+  "serie": "Instrução Técnica com IA — CBMPE",
+  "pasta": "https://drive.google.com/drive/folders/1BS_5F1DYVRJYiZ19BYtlzr5rSOwa0H0Z",
+  "aulas": [
+    { "n": "01", "titulo": "Extintores", "id": "1BOeOhY1pZIy3u9F1-E3JOetSn1s-UajT", "data": "29/11/2026" },
+    { "n": "02", "titulo": "Hidrantes e Mangotinhos", "id": "1EumCCHeG6Xz72VIIi1AORCQck-a7-WWz", "data": "29/11/2026" },
+    { "n": "03", "titulo": "Reserva Técnica de Incêndio (RTI)", "id": "1Gl09ZklrGZHrnnTZHA-5juRLjoyyfy0A", "data": "29/11/2026" },
+    { "n": "04", "titulo": "Bombas de Incêndio", "id": "1TYUk4T5OMY726Y9spquMLX60kOtG2_hV", "data": "29/11/2026" },
+    { "n": "05", "titulo": "Chuveiros Automáticos (Sprinklers)", "id": "1Oyq4TJuRMrMo4X-5QuJKTahMrmMIIwUE", "data": "02/12/2026" }
+  ]
+}

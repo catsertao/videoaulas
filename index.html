@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Videoaulas CBMPE</title>
+<meta name="description" content="Videoaulas da série Instrução Técnica com IA — CAT Sertão / CBMPE. Somente visualização.">
+<meta name="theme-color" content="#0b1f3a">
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root{
+    --navy:#0b1f3a; --navy2:#13305a; --red:#c8102e; --gold:#e8b931;
+    --bg:#f3f5f9; --card:#fff; --text:#16202e; --muted:#5b6778; --line:#dde3ec;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0a1220; --card:#121c2d; --text:#e8edf5; --muted:#9aa7ba; --line:#22304a; }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-user-select:none;user-select:none}
+  header{background:linear-gradient(90deg,var(--navy),var(--navy2));color:#fff;border-bottom:4px solid var(--red)}
+  .top{max-width:1280px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+  .top img{width:44px;height:46px;object-fit:contain}
+  .top h1{font-size:1.15rem;margin:0;letter-spacing:.3px}
+  .top p{margin:0;font-size:.82rem;opacity:.8}
+  main{max-width:1280px;margin:0 auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+  @media (max-width:900px){ main{grid-template-columns:1fr} }
+  .player{background:#000;border-radius:12px;overflow:hidden;position:relative;aspect-ratio:16/9;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+  .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .player .vazio{position:absolute;inset:0;display:grid;place-items:center;color:#cfd8e6;text-align:center;padding:16px}
+  .info{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+  .info h2{margin:0;font-size:1.3rem;flex:1 1 300px}
+  .info h2 small{display:block;font-size:.8rem;color:var(--muted);font-weight:500;letter-spacing:.4px;text-transform:uppercase}
+  .nav{display:flex;gap:8px}
+  button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);padding:9px 14px}
+  button:disabled{opacity:.4;cursor:default}
+  button.prim{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+  .modo{margin-top:12px;padding:10px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line);color:var(--muted);font-size:.9rem;display:none}
+  .modo.on{display:block;border-left:4px solid var(--red)}
+  aside{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  @media (min-width:901px){ aside{position:sticky;top:16px;max-height:calc(100vh - 32px);display:flex;flex-direction:column} }
+  .ahead{padding:14px;border-bottom:1px solid var(--line)}
+  .ahead h3{margin:0 0 10px;font-size:1rem}
+  .ahead button{width:100%}
+  ol{list-style:none;margin:0;padding:6px;overflow:auto}
+  li a{display:flex;gap:12px;align-items:center;padding:10px;border-radius:8px;color:inherit;text-decoration:none}
+  li a:hover{background:rgba(127,140,160,.12)}
+  li a.atual{background:rgba(200,16,46,.10);outline:1px solid rgba(200,16,46,.35)}
+  .num{flex:0 0 42px;height:42px;border-radius:8px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700}
+  .atual .num{background:var(--red)}
+  .tit{flex:1;min-width:0}
+  .tit b{display:block;font-weight:600;font-size:.95rem}
+  .tit span{font-size:.78rem;color:var(--muted)}
+  .ok{color:#2e9e5b;font-size:.8rem;font-weight:700}
+  footer{max-width:1280px;margin:0 auto;padding:8px 16px 28px;color:var(--muted);font-size:.8rem}
+  .creditos{margin:8px 0 14px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy2);border-radius:10px;color:var(--text);font-size:.92rem}
+  .creditos p{margin:2px 0}
+</style>
+</head>
+<body oncontextmenu="return false">
+<header>
+  <div class="top">
+    <img src="logo.png" alt="">
+    <div>
+      <h1>Videoaulas CBMPE</h1>
+      <p>Instrução Técnica com IA · CAT Sertão</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="player" id="player"><div class="vazio">Carregando videoaulas…</div></div>
+    <div class="info">
+      <h2 id="titulo"><small>&nbsp;</small>&nbsp;</h2>
+      <div class="nav">
+        <button id="ant" disabled>◀ Anterior</button>
+        <button id="prox" class="prim" disabled>Próxima ▶</button>
+      </div>
+    </div>
+    <div class="modo" id="modo">▶ <b>Assistindo todas, em ordem.</b> Ao terminar a aula, toque em <b>Próxima</b> para seguir.</div>
+  </section>
+
+  <aside>
+    <div class="ahead">
+      <h3>Aulas da série</h3>
+      <button class="prim" id="todas">▶ Assistir todas as videoaulas</button>
+    </div>
+    <ol id="lista"></ol>
+  </aside>
+</main>
+
+<footer>
+  <div class="creditos">
+    <p><b>Idealização:</b> Cel QOCBM Lucena (DIESP)</p>
+    <p><b>Realização:</b> Maj QOCBM Rogério Alves e 1º Ten QOCBM Geraldo (CAT SERTÃO)</p>
+  </div>
+  <p>Somente visualização. O download dos vídeos está desativado. Toque em ⛶ no player para ver em tela cheia.</p>
+</footer>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  let aulas = [], atual = -1, sequencia = false;
+
+  const mem = {
+    get(){ try { return JSON.parse(localStorage.getItem('vistas') || '[]'); } catch { return []; } },
+    marcar(id){ try { const v = new Set(mem.get()); v.add(id); localStorage.setItem('vistas', JSON.stringify([...v])); } catch {} }
+  };
+
+  function lista(){
+    const vistas = new Set(mem.get());
+    $('#lista').innerHTML = aulas.map((a, i) => `
+      <li><a href="#aula-${a.n}" data-i="${i}" class="${i === atual ? 'atual' : ''}">
+        <span class="num">${a.n}</span>
+        <span class="tit"><b>${a.titulo}</b><span>${a.data || ''}</span></span>
+        ${vistas.has(a.id) ? '<span class="ok" title="Já aberta neste aparelho">✓</span>' : ''}
+      </a></li>`).join('');
+  }
+
+  function tocar(i){
+    if (i < 0 || i >= aulas.length) return;
+    atual = i;
+    const a = aulas[i];
+    $('#player').innerHTML = `<iframe src="https://drive.google.com/file/d/${a.id}/preview" allow="autoplay; fullscreen" allowfullscreen title="Videoaula ${a.n}"></iframe>`;
+    $('#titulo').innerHTML = `<small>Videoaula ${a.n}</small>${a.titulo}`;
+    $('#ant').disabled = i === 0;
+    $('#prox').disabled = i === aulas.length - 1;
+    document.title = `Aula ${a.n} — ${a.titulo} · Videoaulas CBMPE`;
+    if (location.hash !== '#aula-' + a.n) history.replaceState(null, '', '#aula-' + a.n);
+    mem.marcar(a.id);
+    lista();
+    if (matchMedia('(max-width:900px)').matches) $('#player').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function doHash(){
+    const n = (location.hash.match(/aula-(\w+)/) || [])[1];
+    const i = aulas.findIndex(a => a.n === n);
+    return i >= 0 ? i : 0;
+  }
+
+  $('#lista').addEventListener('click', e => {
+    const a = e.target.closest('a[data-i]'); if (!a) return;
+    e.preventDefault(); sequencia = false; $('#modo').classList.remove('on'); tocar(+a.dataset.i);
+  });
+  $('#ant').onclick = () => tocar(atual - 1);
+  $('#prox').onclick = () => tocar(atual + 1);
+  $('#todas').onclick = () => { sequencia = true; $('#modo').classList.add('on'); tocar(0); };
+  addEventListener('hashchange', () => { const i = doHash(); if (i !== atual) tocar(i); });
+
+  fetch('videos.json?v=' + Date.now(), { cache: 'no-store' })
+    .then(r => r.json())
+    .then(d => {
+      aulas = (d.aulas || []).slice().sort((a, b) => a.n.localeCompare(b.n, 'pt', { numeric: true }));
+      if (!aulas.length) throw 0;
+      tocar(doHash());
+    })
+    .catch(() => { $('#player').innerHTML = '<div class="vazio">Não foi possível carregar a lista de aulas. Recarregue a página.</div>'; });
+})();
+</script>
+</body>
+</html>
