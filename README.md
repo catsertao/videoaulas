@@ -3,7 +3,7 @@
 Página de visualização da série **Instrução Técnica com IA** (CAT Sertão / CBMPE):
 https://catsertao.github.io/videoaulas/
 
-- O player usa a pré-visualização do Google Drive. Os vídeos ficam na pasta **VIDEOAULAS CBMPE 2027** (qualquer pessoa com o link, como leitor) e o download está bloqueado em cada arquivo.
+- O player usa a pré-visualização do Google Drive. Os vídeos ficam no Drive, com download bloqueado em cada arquivo; o player roda em iframe com sandbox (sem abrir o Drive em nova janela).
 - Link direto para uma aula: `https://catsertao.github.io/videoaulas/#aula-03`.
 
 ## Como incluir uma aula nova
